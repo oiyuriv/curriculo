@@ -1,394 +1,621 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-tema="escuro" data-perfil="comunicador">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Yuri Vieira · Comunicador, coordenador de marketing e educador</title>
-<meta name="description" content="Comunicador, coordenador de marketing e educador. De mudança para João Pessoa, PB.">
+<title>Yuri Vieira · Comunicador, designer e professor</title>
+<meta name="description" content="Comunicador, coordenador de marketing, designer e educador. De mudança para João Pessoa, PB.">
 <meta property="og:title" content="Yuri Vieira · Currículo">
-<meta property="og:description" content="Comunicador, coordenador de marketing e educador. De mudança para João Pessoa, PB.">
+<meta property="og:description" content="Comunicador, designer e professor. De mudança para João Pessoa, PB.">
 <meta property="og:image" content="https://oiyuriv.github.io/curriculo/capa.png">
 <meta property="og:url" content="https://oiyuriv.github.io/curriculo/">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
-<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css">
+<meta name="twitter:card" content="summary_large_image"><script>
+  /* aplica tema e perfil antes de pintar a página */
+  (function () {
+    var d = document.documentElement, q = new URLSearchParams(location.search);
+    var t = localStorage.getItem('yv-tema'); if (t) d.dataset.tema = t;
+    var p = q.get('perfil') || localStorage.getItem('yv-perfil'); if (p && /^(comunicador|designer|professor)$/.test(p)) d.dataset.perfil = p;
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Google+Sans+Code:wght@400;500&display=swap" rel="stylesheet">
 <style>
+  :root {
+    --ouro: #e9b949; --azul: #2b4fd8; --azul-claro: #a9bcff; --verde: #2fb465; --tinta: #121212;
+    --sans: "Google Sans", "Product Sans", system-ui, sans-serif;
+    --mono: "Google Sans Code", ui-monospace, "Cascadia Mono", Consolas, monospace;
+    --raio: 26px; --larg: 1120px;
+  }
+  [data-tema="escuro"] { --bg: #0e0e10; --fg: #f3f1ec; --suave: #9b988f; --linha: rgba(255,255,255,.16); --cartao: #1a1a1d; --pilula: transparent; --sombra: 0 18px 40px rgba(0,0,0,.45); color-scheme: dark; }
+  [data-tema="claro"] { --bg: #f5f3ee; --fg: #131313; --suave: #6a675f; --linha: rgba(0,0,0,.16); --cartao: #ffffff; --pilula: #ffffff; --sombra: 0 18px 40px rgba(40,30,10,.14); color-scheme: light; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  html, body { overflow-x: clip; }
-  body { font-size: 17px; }
+  body { background: var(--bg); color: var(--fg); font-family: var(--sans); line-height: 1.45; overflow-x: clip; transition: background .35s, color .35s; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  .mono { font-family: var(--mono); }
+  .wrap { max-width: var(--larg); margin: 0 auto; padding: 0 28px; }
 
-  .fundo { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
-  .fundo i { position: absolute; border-radius: 50%; width: 55vmax; height: 55vmax; opacity: .55; animation: boiar 24s ease-in-out infinite alternate; }
-  .fundo i:nth-child(1) { background: radial-gradient(circle, #24418f 0, rgba(36,65,143,0) 66%); top: -22vmax; left: -16vmax; }
-  .fundo i:nth-child(2) { background: radial-gradient(circle, #8a6418 0, rgba(138,100,24,0) 66%); top: 22vh; right: -26vmax; animation-delay: -8s; }
-  .fundo i:nth-child(3) { background: radial-gradient(circle, #1d4f63 0, rgba(29,79,99,0) 66%); bottom: -28vmax; left: 0; animation-delay: -14s; }
-  @keyframes boiar { to { transform: translate(6vmax, 5vmax) scale(1.15); } }
+  /* ---------- topo ---------- */
+  .topo { position: sticky; top: 0; z-index: 50; padding: 18px 0 26px; background: linear-gradient(var(--bg) 62%, transparent); transition: background .35s; }
+  .topo .wrap { display: flex; align-items: center; gap: 10px; }
+  .pilula { display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 20px; border: 1.5px solid var(--fg); border-radius: 999px; background: var(--bg); font-weight: 500; font-size: 17px; text-decoration: none; white-space: nowrap; transition: background .2s, color .2s; }
+  .pilula.nome { font-size: 20px; letter-spacing: -.02em; padding: 0 22px; }
+  .pilula:hover { background: var(--fg); color: var(--bg); }
+  .espaco { flex: 1; }
+  .redondo { width: 46px; height: 46px; padding: 0; justify-content: center; }
+  .redondo svg { width: 20px; height: 20px; }
+  .ico-sol { display: none; } [data-tema="escuro"] .ico-sol { display: block; } [data-tema="escuro"] .ico-lua { display: none; }
+  [data-tema="claro"] #bTema { background: var(--fg); color: var(--bg); }
+  .perfis { display: inline-flex; height: 46px; padding: 4px; border: 1.5px solid var(--fg); border-radius: 999px; background: var(--bg); gap: 2px; }
+  .perfis button { padding: 0 14px; border-radius: 999px; font-weight: 500; font-size: 15px; transition: background .2s, color .2s; }
+  .perfis button[aria-pressed="true"] { background: var(--ouro); color: var(--tinta); }
+  .perfis button:not([aria-pressed="true"]):hover { background: var(--linha); }
 
-  .vidro {
-    -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%);
-    box-shadow: 0 22px 44px -26px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.16);
+  /* ---------- mosaico de cartões ---------- */
+  .mosaico { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: 92px; gap: 18px; margin-top: 26px; }
+  .card { position: relative; border-radius: var(--raio); user-select: none; -webkit-user-select: none; touch-action: auto; will-change: transform; transition: box-shadow .25s; }
+  .card.arrastando { z-index: 20; box-shadow: var(--sombra); transition: none; cursor: grabbing; }
+  @media (pointer: fine) { .card { cursor: grab; } }
+  .c-selo { grid-column: 1 / span 2; grid-row: 1 / span 1; width: 92px; height: 92px; border-radius: 50%; align-self: start; }
+  .c-foto { grid-column: 3 / span 2; grid-row: 1 / span 2; }
+  .c-hora { grid-column: 5 / span 3; grid-row: 1 / span 2; }
+  .c-passagem { grid-column: 8 / span 5; grid-row: 1 / span 2; }
+  .c-numeros { grid-column: 1 / span 3; grid-row: 3 / span 2; margin-top: 30px; height: 220px; align-self: start; }
+  .c-foto { z-index: 2; }
+  .c-marcas { grid-column: 5 / span 3; grid-row: 3 / span 2; margin-top: 4px; }
+  .c-roteiro { grid-column: 8 / span 5; grid-row: 3 / span 2; margin-top: -6px; }
+  .dica { margin-top: 26px; color: var(--suave); font-size: 15px; }
+
+  .c-selo { background: var(--fg); color: var(--bg); display: grid; place-items: center; }
+  .c-selo svg.anel { position: absolute; inset: 0; width: 100%; height: 100%; animation: gira 18s linear infinite; }
+  .c-selo text { font: 500 10.5px var(--mono); letter-spacing: .22em; fill: currentColor; text-transform: uppercase; }
+  .c-selo .estrela { width: 28px; height: 28px; fill: currentColor; }
+  @keyframes gira { to { transform: rotate(360deg); } }
+
+  .c-foto .polaroide { position: absolute; left: 4%; top: 12px; width: 92%; background: #fbfaf6; padding: 10px 10px 30px; border-radius: 4px; box-shadow: 0 10px 26px rgba(0,0,0,.28); transform: rotate(-5deg); }
+  .c-foto .polaroide .img { background: #111; aspect-ratio: 3/3.4; overflow: hidden; }
+  .c-foto .polaroide img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; pointer-events: none; }
+  .c-foto .polaroide p { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font: 400 11px var(--mono); color: #555; }
+  .c-foto .fita { position: absolute; left: 50%; top: -12px; width: 64px; height: 22px; transform: translateX(-50%) rotate(3deg); background: rgba(43,79,216,.85); }
+  .c-foto .coracao { position: absolute; right: -6px; bottom: 44px; width: 30px; height: 30px; transform: scale(0); transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
+  .c-foto.curtido .coracao { transform: scale(1) rotate(8deg); }
+
+  .c-hora { overflow: hidden; color: #fff; background: #26315f; }
+  .c-hora .bolha { position: absolute; inset: -30%; background: radial-gradient(circle at 50% 46%, #ff6a2b 0 16%, rgba(255,106,43,0) 38%), radial-gradient(circle at 30% 80%, var(--ouro) 0 10%, rgba(233,185,73,0) 40%), linear-gradient(180deg, #6f8fe6 0%, #a9b7e8 55%, #e9c35a 100%); filter: blur(14px); animation: respira 9s ease-in-out infinite alternate; }
+  @keyframes respira { 0% { transform: translate(-4%, 2%) scale(1); } 100% { transform: translate(5%, -4%) scale(1.12); } }
+  .c-hora .rot { position: absolute; left: 16px; top: 16px; font: 500 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+  .c-hora .hora { position: absolute; left: 16px; bottom: 14px; font-size: 46px; font-weight: 500; letter-spacing: -.03em; }
+
+  .c-passagem { background: #fbf1d6; color: #171717; display: grid; grid-template-columns: 1fr 112px; overflow: visible; }
+  .c-passagem .corpo { padding: 20px 22px; display: flex; flex-direction: column; }
+  .c-passagem .rota { display: flex; align-items: flex-end; gap: 10px; margin-top: 4px; }
+  .c-passagem .cid small { display: block; font: 500 11px var(--mono); letter-spacing: .14em; color: #6d6656; }
+  .c-passagem .cid b { font-size: 48px; font-weight: 500; letter-spacing: -.04em; line-height: 1; }
+  .c-passagem .cid.dir { text-align: right; }
+  .c-passagem .voo { flex: 1; position: relative; height: 24px; margin-bottom: 10px; border-bottom: 2px dashed #171717; }
+  .c-passagem .voo svg { position: absolute; left: 50%; bottom: -9px; width: 22px; height: 18px; transform: translateX(-50%); fill: #d63a2b; transition: left .9s cubic-bezier(.6,0,.3,1); }
+  .c-passagem.voando .voo svg { left: 100%; }
+  .c-passagem .obs { margin-top: auto; font-size: 15px; line-height: 1.3; }
+  .c-passagem .canhoto { border-left: 2px dashed rgba(0,0,0,.25); padding: 22px 14px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; position: relative; }
+  .c-passagem .canhoto::before, .c-passagem .canhoto::after { content: ""; position: absolute; left: -11px; width: 20px; height: 20px; border-radius: 50%; background: var(--bg); transition: background .35s; }
+  .c-passagem .canhoto::before { top: -10px; } .c-passagem .canhoto::after { bottom: -10px; }
+  .c-passagem .luz { width: 12px; height: 12px; border-radius: 50%; background: var(--verde); box-shadow: 0 0 0 4px rgba(47,180,101,.25); animation: pisca 1.6s ease-in-out infinite; }
+  @keyframes pisca { 50% { box-shadow: 0 0 0 7px rgba(47,180,101,.08); } }
+  .c-passagem .canhoto span { font: 500 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; line-height: 1.3; }
+
+  .c-numeros { padding: 16px; background-color: var(--azul); background-image: conic-gradient(var(--azul-claro) 25%, transparent 0 50%, var(--azul-claro) 0 75%, transparent 0); background-size: 34px 34px; }
+  .c-numeros .papel { background: #fff; color: var(--azul); border-radius: 16px; height: 100%; padding: 16px 16px 14px; display: flex; flex-direction: column; }
+  .c-numeros b { font-size: 46px; font-weight: 500; letter-spacing: -.04em; line-height: 1; }
+  .c-numeros p { color: #222; font-size: 14px; line-height: 1.3; margin-top: 8px; }
+  .pontos { display: flex; gap: 5px; margin-top: auto; padding-top: 8px; }
+  .pontos i { width: 6px; height: 6px; border-radius: 99px; background: currentColor; opacity: .35; transition: width .3s, opacity .3s; }
+  .pontos i.on { width: 18px; opacity: 1; }
+
+  .c-marcas { border: 1.5px solid var(--fg); background: var(--bg); padding: 16px 18px; display: flex; flex-direction: column; transition: background .35s; }
+  .c-marcas h3 { font-size: 17px; font-weight: 500; letter-spacing: -.02em; align-self: flex-start; background: linear-gradient(transparent 62%, var(--ouro) 62% 88%, transparent 88%); }
+  .c-marcas ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; margin: auto 0; padding-top: 10px; }
+  .c-marcas li { font-size: 15px; line-height: 1.1; letter-spacing: -.02em; }
+  .c-marcas li:nth-child(1) { font-weight: 700; } .c-marcas li:nth-child(2) { font-style: italic; } .c-marcas li:nth-child(3) { font-family: var(--mono); font-size: 13px; }
+  .c-marcas li:nth-child(4) { font-weight: 500; text-transform: uppercase; font-size: 13px; letter-spacing: .06em; } .c-marcas li:nth-child(5) { font-weight: 700; font-size: 14px; } .c-marcas li:nth-child(6) { font-weight: 400; }
+
+  .c-roteiro { background: #101b2d; color: #e8e6df; padding: 22px 24px; font-family: var(--mono); font-size: 15px; line-height: 1.6; display: flex; flex-direction: column; overflow: hidden; }
+  .c-roteiro .arq { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #8796b5; margin-bottom: 10px; }
+  .c-roteiro .cena { color: var(--ouro); font-weight: 500; }
+  .c-roteiro .cursor { display: inline-block; width: 9px; height: 18px; background: #6fe3c7; vertical-align: -3px; animation: cursor 1s steps(1) infinite; }
+  @keyframes cursor { 50% { opacity: 0; } }
+  .c-roteiro .pontos { color: #e8e6df; justify-content: flex-end; }
+  .c-roteiro::after { content: ""; position: absolute; left: 40%; right: 6%; bottom: 44px; height: 2px; background: linear-gradient(90deg, transparent, rgba(111,227,199,.4), transparent); }
+
+  /* ---------- apresentação ---------- */
+  .ola { display: grid; grid-template-columns: 1fr 300px; gap: 40px; align-items: end; margin-top: 56px; }
+  h1 { font-size: clamp(46px, 7.4vw, 96px); font-weight: 500; letter-spacing: -.055em; line-height: .96; }
+  h1 em { font-style: normal; color: var(--ouro); }
+  [data-tema="claro"] h1 em { color: #b78310; }
+  .ola .lado { color: var(--suave); font-size: 18px; line-height: 1.4; padding-bottom: 10px; }
+  .manifesto { margin-top: 46px; font-size: clamp(24px, 3.1vw, 38px); font-weight: 400; letter-spacing: -.03em; line-height: 1.16; max-width: 980px; }
+  .acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
+  .acoes .pilula { height: 54px; padding: 0 8px 0 22px; gap: 14px; }
+  .acoes .pilula .seta { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--fg); color: var(--bg); transition: transform .2s; }
+  .acoes .pilula.dest .seta { background: var(--ouro); color: var(--tinta); }
+  .acoes .pilula:hover .seta { transform: translateY(2px); }
+  .acoes .pilula:hover { background: var(--bg); color: var(--fg); }
+
+  /* ---------- seções ---------- */
+  section.bloco { margin-top: 120px; }
+  .rotulo { font-style: italic; font-size: 22px; letter-spacing: -.02em; padding-bottom: 18px; border-bottom: 1.5px solid var(--fg); }
+  .projeto { border-bottom: 1.5px solid var(--linha); }
+  .projeto > button { width: 100%; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 20px; padding: 26px 0; text-align: left; }
+  .projeto h3 { font-size: clamp(30px, 4.6vw, 56px); font-weight: 500; letter-spacing: -.05em; line-height: 1; transition: transform .3s; }
+  .projeto > button:hover h3 { transform: translateX(8px); }
+  .projeto .sub { margin-top: 8px; font-size: 15px; color: var(--suave); display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+  .projeto .sub .mono { font-size: 13px; }
+  .projeto .abre { width: 56px; height: 56px; border-radius: 50%; background: var(--fg); color: var(--bg); display: grid; place-items: center; transition: transform .35s, background .2s; }
+  .projeto .abre svg { width: 22px; height: 22px; }
+  .projeto.aberto .abre { transform: rotate(90deg); background: var(--ouro); color: var(--tinta); }
+  .projeto .painel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.4,0,.2,1); }
+  .projeto.aberto .painel { grid-template-rows: 1fr; }
+  .projeto .painel > div { overflow: hidden; }
+  .projeto .conteudo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 28px; padding: 4px 0 34px; }
+  .projeto .conteudo p { font-size: 18px; line-height: 1.5; }
+  .projeto .link { display: inline-flex; margin-top: 16px; }
+  .fotos { display: flex; gap: 12px; flex-wrap: wrap; align-content: flex-start; }
+  .fotos button { border-radius: 14px; overflow: hidden; height: 150px; flex: 0 0 auto; background: var(--cartao); }
+  .fotos button img { height: 100%; width: auto; object-fit: cover; transition: transform .4s; }
+  .fotos button:hover img { transform: scale(1.04); }
+  .fotos figure { display: contents; }
+
+  .exp { display: grid; grid-template-columns: 1fr 1.3fr auto; gap: 24px; padding: 30px 0; border-bottom: 1.5px solid var(--linha); align-items: start; }
+  .exp .emp { font-size: clamp(26px, 3.2vw, 40px); font-weight: 500; letter-spacing: -.045em; line-height: 1.05; }
+  .exp .emp small { display: block; font-size: 14px; letter-spacing: 0; font-weight: 400; color: var(--suave); margin-top: 6px; }
+  .exp h4 { font-size: 17px; font-weight: 500; }
+  .exp p { color: var(--suave); font-size: 16px; margin-top: 4px; }
+  .exp .data { font: 400 13px var(--mono); color: var(--suave); text-align: right; white-space: nowrap; padding-top: 6px; }
+
+  .colunas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 120px; padding-top: 34px; border-top: 1.5px solid var(--fg); }
+  .colunas h3 { font-style: italic; font-weight: 400; font-size: 22px; letter-spacing: -.02em; margin-bottom: 14px; }
+  .colunas ul { list-style: none; font-size: 18px; line-height: 1.32; letter-spacing: -.01em; }
+  .colunas li + li { margin-top: 4px; }
+  .colunas li small { display: block; color: var(--suave); font-size: 14px; }
+
+  /* ---------- rodapé ---------- */
+  footer { margin-top: 120px; border-top: 1.5px solid var(--fg); padding-top: 30px; }
+  .gigante { font-size: clamp(64px, 14.6vw, 196px); font-weight: 500; letter-spacing: -.065em; line-height: .9; position: relative; display: inline-block; }
+  .gigante svg { position: absolute; right: -.32em; top: .02em; width: .26em; height: .26em; fill: currentColor; animation: gira 12s linear infinite; }
+  .bora { font-size: 30px; letter-spacing: -.03em; margin-top: 16px; }
+  .bora + p { color: var(--suave); font-size: 17px; max-width: 460px; margin-top: 6px; }
+  .contatos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 54px; }
+  .contatos h3 { font-style: italic; font-weight: 400; font-size: 22px; letter-spacing: -.02em; margin-bottom: 12px; }
+  .contatos a, .contatos li { font-size: 19px; line-height: 1.35; }
+  .contatos ul { list-style: none; }
+  .copiar { margin-top: 12px; height: 42px; font-size: 15px; padding: 0 16px; }
+  .rodape { margin: 54px 0 28px; height: 58px; border: 1.5px solid var(--fg); border-radius: 999px; display: flex; align-items: center; justify-content: space-between; padding: 0 26px; font-size: 14px; gap: 12px; }
+
+  /* ---------- visualizador de fotos ---------- */
+  .vis { position: fixed; inset: 0; z-index: 100; background: rgba(8,8,10,.88); display: none; place-items: center; padding: 30px; }
+  .vis.on { display: grid; }
+  .vis img { max-height: 82vh; max-width: 92vw; border-radius: 14px; }
+  .vis p { color: #eee; text-align: center; margin-top: 12px; font-size: 15px; }
+  .vis .fecha { position: absolute; top: 20px; right: 20px; color: #fff; border-color: #fff; background: transparent; }
+
+  .aviso { position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 140%); background: var(--fg); color: var(--bg); padding: 12px 20px; border-radius: 999px; font-size: 15px; transition: transform .35s; z-index: 120; }
+  .aviso.on { transform: translate(-50%, 0); }
+
+  /* troca de perfil: leve fade */
+  .troca { transition: opacity .25s, transform .25s; }
+  .saindo .troca { opacity: 0; transform: translateY(6px); }
+
+  @media (max-width: 980px) {
+    .mosaico { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: 86px; }
+    .c-selo { grid-column: 1 / span 2; grid-row: 1; }
+    .c-foto { grid-column: 1 / span 2; grid-row: 2 / span 2; }
+    .c-hora { grid-column: 3 / span 2; grid-row: 1 / span 2; }
+    .c-passagem { grid-column: 5 / span 2; grid-row: 1 / span 3; grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
+    .c-passagem .canhoto { border-left: 0; border-top: 2px dashed rgba(0,0,0,.25); flex-direction: row; align-items: center; padding: 12px 18px; }
+    .c-passagem .canhoto::before, .c-passagem .canhoto::after { top: -11px; } .c-passagem .canhoto::before { left: -10px; } .c-passagem .canhoto::after { left: auto; right: -10px; bottom: auto; }
+    .c-passagem .cid b { font-size: 38px; }
+    .c-numeros { grid-column: 3 / span 2; grid-row: 3 / span 2; margin-top: 0; }
+    .c-marcas { grid-column: 5 / span 2; grid-row: 4 / span 2; margin-top: 0; }
+    .c-roteiro { grid-column: 1 / span 4; grid-row: 5 / span 2; margin-top: 0; }
+    .ola { grid-template-columns: 1fr; gap: 16px; }
+    .colunas, .contatos { grid-template-columns: repeat(2, 1fr); }
   }
-  .vidro::after {
-    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
-    background: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), rgba(255,255,255,.08), transparent 70%);
+  @media (max-width: 680px) {
+    .wrap { padding: 0 16px; }
+    .topo { padding: 12px 0; }
+    .topo .wrap { flex-wrap: wrap; }
+    .pilula { height: 42px; font-size: 15px; padding: 0 16px; }
+    .pilula.nome { font-size: 17px; padding: 0 16px; }
+    .redondo { width: 42px; height: 42px; padding: 0; }
+    .pdf-txt { display: none; }
+    .perfis { order: 9; width: 100%; height: 44px; justify-content: space-between; }
+    .perfis button { flex: 1; font-size: 14px; padding: 0 6px; }
+    .mosaico { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; gap: 12px; margin-top: 16px; }
+    .c-foto .polaroide { position: relative; left: 0; top: 0; width: 100%; margin-top: 10px; }
+    .mosaico .card { grid-column: auto !important; grid-row: auto !important; margin-top: 0 !important; }
+    .c-selo { display: none !important; }
+    .c-foto { min-height: 230px; }
+    .c-hora { min-height: 230px; }
+    .mosaico .c-passagem { grid-column: 1 / -1 !important; grid-template-columns: 1fr 96px; grid-template-rows: none; }
+    .c-passagem .canhoto { border-top: 0; border-left: 2px dashed rgba(0,0,0,.25); flex-direction: column; align-items: flex-start; padding: 18px 12px; }
+    .c-passagem .canhoto::before { top: -10px; left: -11px; } .c-passagem .canhoto::after { top: auto; bottom: -10px; left: -11px; right: auto; }
+    .c-passagem .cid b { font-size: 36px; }
+    .c-numeros { min-height: 210px; }
+    .c-marcas { min-height: 210px; }
+    .mosaico .c-roteiro { grid-column: 1 / -1 !important; min-height: 190px; font-size: 14px; }
+    .c-hora .hora { font-size: 40px; }
+    .ola { margin-top: 36px; }
+    .manifesto { margin-top: 28px; }
+    section.bloco, .colunas, footer { margin-top: 80px; }
+    .projeto .conteudo { grid-template-columns: 1fr; }
+    .projeto .abre { width: 46px; height: 46px; }
+    .fotos button { height: 120px; }
+    .exp { grid-template-columns: 1fr; gap: 8px; }
+    .exp .data { text-align: left; padding: 0; order: -1; }
+    .colunas, .contatos { grid-template-columns: 1fr 1fr; gap: 26px 18px; }
+    .rodape { flex-direction: column; height: auto; border-radius: 26px; padding: 18px; text-align: center; }
   }
-  .vidro:hover::after { opacity: 1; }
-
-  .adesivo {
-    position: absolute; z-index: 3; pointer-events: none; height: auto; rotate: var(--giro, 0deg);
-    filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 14px 14px rgba(0,0,0,.5));
-    animation: flutuar 6s ease-in-out infinite alternate; animation-delay: var(--atraso, 0s);
-  }
-  @keyframes flutuar { from { transform: translateY(-7px) rotate(-2deg); } to { transform: translateY(9px) rotate(3deg); } }
-
-  .barra { position: fixed; z-index: 30; top: 14px; left: 50%; translate: -50% 0; display: flex; gap: 4px; padding: 6px; border-radius: 99px; white-space: nowrap; background: rgba(20,22,29,.6); }
-  .barra.vidro { position: fixed; }
-  .barra a { padding: 9px 16px; border-radius: 99px; font-size: 14.5px; font-weight: 500; transition: background .25s, color .25s; }
-  .barra a:hover { background: rgba(255,255,255,.1); }
-  .barra a.ativo { background: var(--tinta); color: var(--fundo); }
-  .barra a.baixar { background: var(--ouro); color: #1a1406; }
-
-  .abertura { max-width: 1120px; margin: 0 auto; padding: 96px 20px 30px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 44px; align-items: center; scroll-margin-top: 90px; }
-  h1 { font-size: clamp(4.2rem, 10vw, 8rem); line-height: .92; letter-spacing: -.045em; }
-  h1 span { display: block; }
-  h1 span + span { background: linear-gradient(100deg, #f6d987, #e9b949 50%, #c98a24); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .06em; }
-  .cargo { font-size: 1.4rem; font-weight: 500; margin: 14px 0 6px; }
-  .lead { font-size: 1.15rem; color: var(--suave); margin-bottom: 22px; max-width: 40ch; }
-  .abertura .tags { margin-bottom: 26px; max-width: 560px; }
-  .botoes { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-  .botao { display: inline-block; padding: 13px 24px; border-radius: 99px; background: var(--ouro); color: #1a1406; font-weight: 700; font-size: .95rem; transition: scale .2s; }
-  .botao:hover { scale: 1.04; }
-  .botao.claro { background: rgba(255,255,255,.08); color: var(--tinta); border: 1px solid var(--linha); font-weight: 500; }
-  .balao { animation: pulinho 2.4s ease-in-out infinite; }
-  @keyframes pulinho { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-  .contato .balao::after { left: 50%; margin-left: -8px; }
-  .local { width: 100%; font-size: .92rem; color: var(--suave); margin-top: 8px; }
-
-  .palco { position: relative; height: min(620px, 76vh); min-height: 480px; }
-  .palco .tela { position: absolute; left: 7%; right: 7%; top: 11%; bottom: 0; border-radius: 999px 999px 40px 40px; border: 1px solid rgba(233,185,73,.45); background: radial-gradient(120% 80% at 50% 0%, rgba(233,185,73,.38), rgba(233,185,73,0) 60%), linear-gradient(180deg, #253050, #161a26); }
-  .palco { container-type: inline-size; --meio-arco: 43cqw; }
-  /* foto ampliada a partir do topo; o que passa do arco (laterais e base) fica escondido */
-  .palco .retrato { position: absolute; z-index: 2; bottom: 0; left: 50%; translate: -50% 0; height: 108%; max-width: none;
-    transform-origin: 50% 100%; scale: 1.06;
-    clip-path: inset(-30% calc(50% - var(--meio-arco) / 1.06) 0 round 0 0 38px 38px); }
-
-  .app { max-width: 1120px; margin: 0 auto; padding: 28px 20px 48px; display: grid; gap: 22px; grid-template-columns: repeat(12, 1fr); }
-  .cartao { padding: 30px; scroll-margin-top: 90px; }
-  .c12 { grid-column: span 12; } .c7 { grid-column: span 7; } .c6 { grid-column: span 6; } .c5 { grid-column: span 5; }
-  h2 { font-size: 2rem; margin-bottom: 20px; }
-  .titulo { padding-right: 100px; }
-  .sobre p { font-size: clamp(1.15rem, 2.1vw, 1.45rem); max-width: 60ch; }
-  .pilha { display: grid; gap: 20px; align-content: start; }
-  .registros { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--linha); }
-  .registros > p { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--suave); margin-bottom: 12px; }
-  .rotulo { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--suave); margin-bottom: 14px; }
-  .pecas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 26px; }
-  .peca { display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: start; }
-  .peca .cartaz { width: 96px; display: block; border-radius: 10px; border: 1px solid var(--linha); transition: scale .3s; }
-  .peca .cartaz:hover { scale: 1.6; position: relative; z-index: 5; }
-  .peca .quando { font-size: .78em; font-weight: 700; color: var(--ouro); }
-  .peca h3 { font-size: 1.02em; margin: 2px 0 4px; }
-  .peca .det { font-size: .88em; color: var(--suave); }
-    .fotos-peca { margin-top: 10px; display: flex; gap: 6px; } .fotos-peca img { width: 64px; height: 43px; object-fit: cover; border-radius: 8px; border: 1px solid var(--linha); transition: scale .3s; } .fotos-peca img:hover { scale: 2.4; position: relative; z-index: 5; }
-  /* fotos das 3 peças alinhadas pela base, mesmo com textos de tamanhos diferentes */
-  .pecas .peca { align-items: stretch; } .pecas .peca .cartaz { align-self: start; } .pecas .peca > div { display: flex; flex-direction: column; } .pecas .peca .fotos-peca { margin-top: auto; padding-top: 10px; }
-  .visuais { display: flex; flex-wrap: wrap; gap: 14px; } .visuais figure { width: 180px; } .visuais img { width: 180px; height: 101px; object-fit: cover; display: block; border-radius: 10px; border: 1px solid var(--linha); transition: scale .3s; } .visuais img:hover { scale: 1.8; position: relative; z-index: 5; } .visuais figcaption { font-size: 11px; color: var(--suave); margin-top: 5px; line-height: 1.3; }
-  .curta { grid-template-columns: 130px 1fr; gap: 20px; max-width: 820px; } .curta .cartaz { width: 130px; } .curta .fotos-peca img { width: 120px; height: 80px; } .curta .fotos-peca img:hover { scale: 1.8; }
-  .assistir { display: inline-block; margin-top: 8px; padding: 5px 12px; border-radius: 99px; background: var(--ouro); color: #1a1406; font-weight: 700; font-size: 12px; text-decoration: none; }
-  .vaga-foto { margin-top: 10px; width: 96px; height: 64px; border: 1px dashed rgba(255,255,255,.28); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--suave); }
-  .trilha { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 36px; }
-  .lista { list-style: none; }
-  .lista li { padding: .6em 0; border-bottom: 1px solid var(--linha); }
-  .lista li:last-child { border-bottom: 0; }
-  .contato { text-align: center; padding: 56px 24px; }
-  .contato .botoes { justify-content: center; }
-
-  .js .surge { opacity: 0; translate: 0 32px; transition: opacity .6s ease, translate .6s cubic-bezier(.2,.8,.2,1); }
-  .js .surge.visivel { opacity: 1; translate: 0 0; }
-
-  @media (max-width: 880px) {
-    .c7, .c6, .c5 { grid-column: span 12; }
-    .abertura { grid-template-columns: 1fr; padding: 12px 16px 10px; gap: 22px; text-align: center; }
-    .palco { order: -1; height: 420px; min-height: 0; }
-    .palco .tela { left: 4%; right: 4%; }
-    .palco { --meio-arco: 46cqw; }
-    .lead { margin-left: auto; margin-right: auto; }
-    .abertura .tags, .abertura .botoes { justify-content: center; }
-    .abertura .balao::after { left: 50%; margin-left: -8px; }
-    .app { padding: 14px 14px 110px; gap: 16px; }
-    .cartao { padding: 22px; }
-    .titulo { padding-right: 70px; font-size: 1.7rem; }
-    .cartao > .adesivo { width: 92px !important; right: -6px !important; }
-    .trilha, .pecas { grid-template-columns: 1fr; }
-    .peca .cartaz:hover { scale: 1; }
-    .galeria { --alt: 118px; gap: 10px; }
-    .barra { top: auto; bottom: calc(12px + env(safe-area-inset-bottom)); width: calc(100% - 20px); justify-content: space-between; gap: 0; padding: 5px; }
-    .barra a { padding: 10px 7px; font-size: 12.5px; }
-    .barra a.baixar { padding: 10px 11px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .fundo i, .adesivo { animation: none; }
-    .js .surge { opacity: 1; translate: 0 0; transition: none; }
-  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
-<div class="fundo" aria-hidden="true"><i></i><i></i><i></i></div>
 
-<nav class="barra vidro">
-  <a href="#perfil">Perfil</a>
-  <a href="#sala">Aulas</a>
-  <a href="#cena">Cena</a>
-  <a href="#trabalho">Trabalho</a>
-  <a href="#formacao">Formação</a>
-  <a class="baixar" href="Curriculo-Yuri-Vieira.pdf" download>PDF</a>
-</nav>
-
-<header class="abertura" id="perfil">
-  <div>
-    <h1><span>Yuri</span><span>Vieira</span></h1>
-    <p class="cargo">Comunicador, coordenador de marketing e educador</p>
-    <p class="lead">Há mais de 8 anos uno comunicação e criatividade para ensinar, aproximar pessoas e ajudar cada uma a encontrar a própria voz.</p>
-    <ul class="tags">
-      <li class="c-ouro">Docência</li><li class="c-azul">Escrita criativa</li><li class="c-ouro">Teatro</li><li class="c-azul">Cinema</li><li class="c-ouro">Roteiro</li><li class="c-azul">Design gráfico</li><li class="c-ouro">Coordenação de marketing</li><li class="c-azul">Mentoria em redes sociais</li>
-    </ul>
-    <span class="balao">Clique aqui e fale comigo! 👇</span>
-    <div class="botoes">
-      <a class="botao" href="https://wa.me/5585996520087" target="_blank" rel="noopener">Falar no WhatsApp</a>
-      <a class="botao claro" href="mailto:yuriyvvieira@gmail.com">E-mail</a>
-      <p class="local">Fortaleza, CE · de mudança para João Pessoa, PB</p>
+<header class="topo">
+  <div class="wrap">
+    <a class="pilula nome" href="#topo">Yuri Vieira</a>
+    <span class="espaco"></span>
+    <div class="perfis" role="group" aria-label="Escolha o perfil do currículo">
+      <button type="button" data-p="comunicador">Comunicador</button>
+      <button type="button" data-p="designer">Designer</button>
+      <button type="button" data-p="professor">Professor</button>
     </div>
-  </div>
-  <div class="palco">
-    <div class="tela"></div>
-    <img class="retrato" src="fotos/retrato.png" alt="Yuri Vieira sorrindo">
-    <img class="adesivo" src="icones/megafone.webp" alt="" style="width: 26%; left: -2%; top: 18%; --giro: -14deg;">
-    <img class="adesivo" src="icones/camera.webp" alt="" style="width: 23%; right: -1%; top: 40%; --giro: 12deg; --atraso: -2s;">
+    <button class="pilula redondo" id="bTema" type="button" aria-label="Alternar tema claro e escuro">
+      <svg class="ico-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="ico-lua" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+    </button>
+    <a class="pilula" href="Curriculo-Yuri-Vieira.pdf" target="_blank" rel="noopener" aria-label="Baixar currículo em PDF"><span>Currículo</span><span class="pdf-txt" style="color: var(--suave); font-size: 13px;">PDF</span></a>
   </div>
 </header>
 
-<main class="app">
-  <section class="cartao vidro sobre c12 surge">
-    <h2>Quem sou</h2>
-    <p>Trabalho com comunicação, marketing e publicidade desde 2018 e com educação desde 2020. Dei aulas virtuais e presenciais para crianças e jovens, conduzi cursos de escrita criativa e de cinema e escrevi peças de teatro. Hoje coordeno o marketing de uma empresa de ensino médico referência no Brasil e conduzo mentorias de IA e redes sociais com as equipes. Gosto de ensinar de um jeito próximo e criativo, para que cada pessoa explore ao máximo a própria criatividade.</p>
-  </section>
+<main class="wrap" id="topo">
+  <div class="mosaico" id="mosaico">
+    <div class="card c-selo" title="João Pessoa · presencial ou remoto">
+      <svg class="anel" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="circ" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs><text><textPath href="#circ">João Pessoa · presencial · remoto ·</textPath></text></svg>
+      <svg class="estrela" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg>
+    </div>
 
-  <section class="cartao vidro c12 surge" id="sala">
-    <img class="adesivo" src="icones/maquina.webp" alt="" style="width: 120px; right: -20px; top: -34px; --giro: 10deg;">
-    <h2 class="titulo">Em sala de aula</h2>
-    <div class="pilha">
-      <article class="item c-azul">
-        <p class="quando">hoje</p>
-        <h3>Mentorias de gerenciamento de redes sociais</h3>
-        <p class="onde">Grupo Talks · Fortaleza, CE</p>
-        <p class="det">Para as equipes do setor de marketing.</p>
-      </article>
-      <article class="item c-ouro">
-        <p class="quando">hoje</p>
-        <h3>Mentorias de uso de IA nas mídias digitais</h3>
-        <p class="onde">Grupo Talks · Fortaleza, CE</p>
-        <p class="det">Para as equipes do setor de marketing.</p>
-      </article>
-      <article class="item c-azul">
-        <p class="quando">2022</p>
-        <h3>Palestra de introdução à história do cinema</h3>
-        <p class="onde">Colégio Alpha · Caruaru, PE</p>
-        <p class="det">Para jovens e adultos, na colônia de férias da escola.</p>
-      </article>
-      <article class="item c-ouro">
-        <p class="quando">2022</p>
-        <h3>Curso de escrita criativa para jovens</h3>
-        <p class="onde">Colégio Alpha · Caruaru, PE</p>
-        <p class="det">Curso presencial para os alunos explorarem ao máximo a criatividade em histórias, contos e crônicas e inscreverem seus textos em concursos.</p>
-      </article>
-      <article class="item c-azul">
-        <p class="quando">2020 a 2022</p>
-        <h3>Professor de Filosofia, Sociologia e Artes</h3>
-        <p class="onde">Colégio Alpha · Caruaru, PE</p>
-        <p class="det">Aulas virtuais durante a pandemia e presenciais em 2021 e 2022, com projetos criados junto aos alunos.</p>
-      </article>
-      <article class="item c-ouro">
-        <p class="quando">2018 a 2022</p>
-        <h3>Escritor e professor de teatro</h3>
-        <p class="onde">Colégio Alpha · Caruaru, PE</p>
-        <p class="det">Escrevi e montei peças com os alunos (veja em Em cena).</p>
-      </article>
-    </div>
-    <div class="registros">
-      <p>Registros</p>
-      <div class="galeria">
-        <figure><img src="fotos/aula-depois.jpg" alt="Yuri sorrindo na feira de ciências do Colégio Alpha"><figcaption>feira de ciências no Colégio Alpha (2019)</figcaption></figure>
-        <figure><img src="fotos/aula-pandemia.jpg" alt="Yuri, de máscara, conversando com alunos"><figcaption>professor na pandemia (2021)</figcaption></figure>
-        <figure><img src="fotos/curso-cinema.jpg" alt="Yuri com uma câmera fotográfica na mão"><figcaption>professor de artes (2022)</figcaption></figure>
-        <figure><img src="fotos/camera.jpg" alt="Yuri no visor de uma câmera"><figcaption>palestra de introdução à história do cinema (2022)</figcaption></figure>      </div>
-    </div>
-  </section>
-
-  <section class="cartao vidro c12 surge" id="cena">
-    <img class="adesivo" src="icones/claquete.webp" alt="" style="width: 128px; right: -20px; top: -40px; --giro: 12deg; --atraso: -1s;">
-    <h2 class="titulo">Em cena</h2>
-    <p class="rotulo">Peças de teatro no Colégio Alpha</p>
-    <div class="pecas">
-      <article class="peca">
-        <img class="cartaz" src="fotos/cartaz-aurelia.webp" alt="Cartaz da peça Aurélia, a Guerreira do Sertão">
-        <div>
-          <p class="quando">2017 · roteiro</p>
-          <h3>Aurélia, a Guerreira do Sertão</h3>
-          <p class="det">Encenada em Caruaru, PE, e no aniversário de Zabelê, PB.</p>
-          <div class="fotos-peca"><img src="fotos/aurelia-yuri.png" alt="Yuri com a atriz de Aurélia, a Guerreira do Sertão"><img src="fotos/aurelia-1.webp" alt="Cena de Aurélia, a Guerreira do Sertão"><img src="fotos/aurelia-2.webp" alt="Cena de Aurélia, a Guerreira do Sertão"></div>
-        </div>
-      </article>
-      <article class="peca">
-        <img class="cartaz" src="fotos/cartaz-reino.webp" alt="Cartaz da peça Reino dos Raios">
-        <div>
-          <p class="quando">2018 · roteiro</p>
-          <h3>Reino dos Raios</h3>
-          <p class="det">Apresentada no Teatro Sesc de Caruaru, PE.</p>
-          <div class="fotos-peca"><img src="fotos/reino-yuri.jpg" alt="Yuri no palco ao final de Reino dos Raios"><img src="fotos/reino-1.jpg" alt="Cena de Reino dos Raios"><img src="fotos/reino-2.jpg" alt="Cena de Reino dos Raios"></div>
-        </div>
-      </article>
-      <article class="peca">
-        <img class="cartaz" src="fotos/cartaz-vila.webp" alt="Cartaz da peça Vila das Bandeirinhas">
-        <div>
-          <p class="quando">2021 · roteiro e direção</p>
-          <h3>Vila das Bandeirinhas</h3>
-          <p class="det">Criada nas aulas de teatro, foi o primeiro grande evento da escola depois do isolamento da pandemia.</p>
-          <div class="fotos-peca"><img src="fotos/vila-yuri.png" alt="Yuri com o elenco ao final de Vila das Bandeirinhas"><img src="fotos/vila-1.png" alt="Cena de Vila das Bandeirinhas"><img src="fotos/vila-2.webp" alt="Elenco de Vila das Bandeirinhas no palco"></div>
-        </div>
-      </article>
-    </div>
-    <p class="rotulo" style="margin-top: 8px;">Curta-metragem</p>
-    <article class="peca curta">
-      <img class="cartaz" src="fotos/cartaz-barro.png" alt="Cartaz do curta O Tempo que o Barro Parou">
-      <div>
-        <p class="quando">2021 · roteiro e direção · trabalho autoral</p>
-        <h3>O Tempo que o Barro Parou</h3>
-        <p class="det">Gravado no início de 2021, no auge da pandemia, no Alto do Moura, em Caruaru, PE, um dos maiores centros de arte figurativa das Américas. Sem o turismo, do qual vivem, os artesãos passavam por grandes dificuldades: o filme conta a história deles e mostra como a arte resistiu nesse período. Selecionado e exibido no Festival de Cinema de Caruaru, PE, em 2022.</p>
-        <a class="assistir" href="https://www.dailymotion.com/video/x81nbul" target="_blank" rel="noopener">▶ Assistir ao curta</a>
-        <div class="fotos-peca"><img src="fotos/barro-yuri.webp" alt="Yuri filmando uma artesã nos bastidores do curta"><img src="fotos/barro-1.png" alt="Peças de barro do Alto do Moura"><img src="fotos/barro-2.png" alt="Artesão modelando o barro"></div>
+    <div class="card c-foto" id="cFoto">
+      <div class="polaroide">
+        <span class="fita"></span>
+        <div class="img"><img src="fotos/retrato-pb.webp" alt="Retrato de Yuri Vieira sorrindo" draggable="false"></div>
+        <p>Yuri Vieira · 3x4</p>
+        <svg class="coracao" viewBox="0 0 24 24" aria-hidden="true"><path fill="#d63a2b" d="M12 21s-7.5-4.6-9.6-9.2C.8 8.3 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3.1 1.7-1.9 3.1-3.1 5.3-3.1 3.7 0 5.9 3.8 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>
       </div>
-    </article>  </section>
-
-  <section class="cartao vidro c12 surge" id="trabalho">
-    <img class="adesivo" src="icones/megafone.webp" alt="" style="width: 132px; right: -20px; top: -40px; --giro: -8deg; --atraso: -3s;">
-    <h2 class="titulo">Trabalho em comunicação</h2>
-    <div class="trilha">
-      <article class="item c-ouro">
-        <p class="quando">2025 até hoje</p>
-        <h3>Coordenador de marketing e comunicação</h3>
-        <p class="onde">Grupo Talks · Fortaleza, CE</p>
-        <p class="det">Entrei como analista de mídias sociais e hoje coordeno a área de uma empresa de ensino médico. Conduzo mentorias sobre redes sociais e sobre o uso de inteligência artificial nas mídias digitais.</p>
-      </article>
-      <article class="item c-azul">
-        <p class="quando">2023 a 2025</p>
-        <h3>Analista de marketing</h3>
-        <p class="onde">Soffia · Fortaleza, CE</p>
-        <p class="det">Estratégias de marketing digital para engajar a comunidade de um aplicativo médico e apresentar suas funcionalidades.</p>
-      </article>
-      <article class="item c-ouro">
-        <p class="quando">2023</p>
-        <h3>Diretor de arte</h3>
-        <p class="onde">Influence Marketing</p>
-        <p class="det">Conceito e execução de campanhas e direção da equipe criativa.</p>
-      </article>
-      <article class="item c-azul">
-        <p class="quando">2019 a 2022</p>
-        <h3>Social media e designer</h3>
-        <p class="onde">Colégio Alpha · Caruaru, PE</p>
-        <p class="det">Redes sociais, pautas, métricas, textos para campanhas e notas para a imprensa.</p>
-      </article>
-      <article class="item c-ouro">
-        <p class="quando">2020 a 2021</p>
-        <h3>Redator e UX writer</h3>
-        <p class="onde">Los 3 Marketing e Comunicação Digital · PE</p>
-        <p class="det">Conteúdo para sites, aplicativos, e-mail, blogs e redes sociais.</p>
-      </article>
-      <article class="item c-azul">
-        <p class="quando">2018 a 2019</p>
-        <h3>Diretor de arte</h3>
-        <p class="onde">Mendonça Comunicação e Marketing · Caruaru, PE</p>
-        <p class="det">Criação visual e ideias de conteúdo e campanhas para clientes.</p>
-      </article>
     </div>
-    <div class="registros">
-      <p>Alguns trabalhos visuais que criei e coordenei</p>
-      <div class="visuais">
-        <figure><img src="fotos/visual-talks.webp" alt="Banner do Preparatório TEME 2027 do Grupo Talks"><figcaption>Preparatório TEME 2027 · Grupo Talks</figcaption></figure>
-        <figure><img src="fotos/visual-soffia.webp" alt="Peça de divulgação do aplicativo Soffia"><figcaption>Soffia, app de escalas e plantões</figcaption></figure>
-        <figure><img src="fotos/visual-influence.webp" alt="Capa de mídia kit criada para a Influence Marketing"><figcaption>mídia kits para influenciadores · Influence Marketing</figcaption></figure>      </div>
-    </div>
-  </section>
 
-  <section class="cartao vidro c7 surge" id="formacao">
-    <img class="adesivo" src="icones/camera.webp" alt="" style="width: 120px; right: -20px; top: -36px; --giro: 9deg; --atraso: -4s;">
-    <h2 class="titulo">Formação</h2>
-    <div class="pilha">
-      <article class="item c-ouro"><p class="quando">em andamento, desde março de 2026</p><h3>Roteiro para Cinema e TV</h3><p class="onde">Curso virtual de profissão · EBAC</p></article>
-      <article class="item c-azul"><p class="quando">2024</p><h3>Pós-graduação em Cinema e Audiovisual</h3><p class="onde">Univitória</p></article>
-      <article class="item c-azul"><p class="quando">2021</p><h3>Curso de Escrita Criativa</h3><p class="onde">com Marcelino Freire</p></article>
-      <article class="item c-ouro"><p class="quando">2017 a 2021</p><h3>Comunicação Social, Publicidade e Propaganda</h3><p class="onde">Unifavip Wyden · Caruaru, PE</p></article>
-      <article class="item c-azul"><p class="quando">mentorias virtuais</p><h3>Atuação para Teatro, Cinema e TV</h3><p class="onde">com Lázaro Ramos · Navega Rotas Criativas</p></article>
+    <div class="card c-hora">
+      <div class="bolha"></div>
+      <span class="rot">Horário de Brasília</span>
+      <span class="hora" id="hora">--:--</span>
     </div>
-  </section>
 
-  <div class="c5 pilha surge">
-    <div class="cartao vidro">
-      <h2>Ferramentas</h2>
-      <ul class="tags">
-        <li class="c-ouro">Photoshop</li><li class="c-azul">Illustrator</li><li class="c-ouro">Redação</li><li class="c-azul">Direção de arte</li><li class="c-ouro">Inglês fluente</li>
+    <div class="card c-passagem" id="cPassagem">
+      <div class="corpo">
+        <div class="rota">
+          <div class="cid"><small>ORIGEM</small><b>FOR</b></div>
+          <div class="voo"><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M23 9.2c0-1-.9-1.7-2-1.7h-5.6L9.6 0H7.2l3.3 7.5H5L3 4.8H1l1.3 4.4L1 13.6h2l2-2.7h5.5L7.2 18.4h2.4l5.8-7.5H21c1.1 0 2-.7 2-1.7z"/></svg></div>
+          <div class="cid dir"><small>DESTINO</small><b>JPA</b></div>
+        </div>
+        <p class="obs">De mudança para João Pessoa, PB. Presencial ou remoto.</p>
+      </div>
+      <div class="canhoto"><i class="luz"></i><span>Embarque<br>imediato</span></div>
+    </div>
+
+    <div class="card c-numeros" id="cNumeros">
+      <div class="papel">
+        <b id="numValor">8+</b>
+        <p id="numTexto">anos de comunicação</p>
+        <div class="pontos" id="numPontos"></div>
+      </div>
+    </div>
+
+    <div class="card c-marcas">
+      <h3>Já trabalhei com</h3>
+      <ul>
+        <li>Grupo Talks</li><li>Soffia</li><li>Influence Marketing</li><li>Colégio Alpha</li><li>Mendonça</li><li>Los 3</li>
       </ul>
     </div>
-    <div class="cartao vidro">
-      <h2>Cursos complementares</h2>
-      <ul class="lista">
-        <li>Mídias Sociais: estratégias para engajar o público</li>
-        <li>Princípios da influência: persuasão com foco em negócios</li>
-        <li>UX Writing: escrevendo textos para usuários</li>
-        <li>Facebook Marketing</li>
-      </ul>
+
+    <div class="card c-roteiro" id="cRoteiro">
+      <span class="arq">roteiro.txt</span>
+      <div id="rotTexto" aria-live="polite"></div>
+      <div class="pontos" id="rotPontos"></div>
     </div>
   </div>
+  <p class="dica">Pode arrastar e clicar nos cartões.</p>
 
-  <footer class="vidro contato c12 surge">
-    <h2>Vamos conversar?</h2>
-    <span class="balao">Clique aqui e fale comigo! 👇</span>
-    <div class="botoes">
-      <a class="botao" href="https://wa.me/5585996520087" target="_blank" rel="noopener">(85) 99652-0087</a>
-      <a class="botao claro" href="mailto:yuriyvvieira@gmail.com">yuriyvvieira@gmail.com</a>
+  <div class="ola troca">
+    <h1 id="titulo">Oi! Sou o Yuri, <em>comunicador</em> nordestino.</h1>
+    <p class="lado" id="lado"></p>
+  </div>
+  <p class="manifesto troca" id="manifesto"></p>
+  <div class="acoes">
+    <a class="pilula" href="#trabalhos">Trabalhos <span class="seta"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span></a>
+    <a class="pilula dest" href="Curriculo-Yuri-Vieira.pdf" target="_blank" rel="noopener">Baixar currículo <span class="seta"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span></a>
+  </div>
+
+  <section class="bloco" id="trabalhos">
+    <h2 class="rotulo">#Trabalhos</h2>
+    <div id="listaProjetos" class="troca"></div>
+  </section>
+
+  <section class="bloco">
+    <h2 class="rotulo" id="rotExp1">#Experiência</h2>
+    <div id="exp1" class="troca"></div>
+  </section>
+
+  <section class="bloco">
+    <h2 class="rotulo" id="rotExp2">#Em sala de aula</h2>
+    <div id="exp2" class="troca"></div>
+  </section>
+
+  <div class="colunas troca">
+    <div><h3>#Habilidades</h3><ul id="habilidades"></ul></div>
+    <div><h3>#Ferramentas</h3><ul><li>Photoshop</li><li>Illustrator</li><li>Redação</li><li>Direção de arte</li><li>UX writing</li><li>IA nas mídias digitais</li><li>Inglês fluente</li></ul></div>
+    <div><h3>#Formação</h3><ul>
+      <li>Roteiro para Cinema e TV<small>EBAC · em andamento</small></li>
+      <li>Pós em Cinema e Audiovisual<small>Univitória · 2024</small></li>
+      <li>Publicidade e Propaganda<small>Unifavip Wyden · 2017 a 2021</small></li>
+      <li>Escrita Criativa<small>com Marcelino Freire · 2021</small></li>
+      <li>Atuação para Teatro, Cinema e TV<small>mentorias com Lázaro Ramos</small></li>
+    </ul></div>
+    <div><h3>#Cursos</h3><ul>
+      <li>Mídias Sociais: estratégias para engajar o público</li>
+      <li>Princípios da influência</li>
+      <li>UX Writing</li>
+      <li>Facebook Marketing</li>
+    </ul></div>
+  </div>
+
+  <footer>
+    <div class="gigante">Yuri Vieira<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg></div>
+    <p class="bora">Bora conversar?</p>
+    <p>Vaga, projeto ou só uma ideia: me chama no WhatsApp ou no e-mail.</p>
+    <div class="contatos">
+      <div><h3>#Contato</h3><ul><li><a href="https://wa.me/5585996520087" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="mailto:yuriyvvieira@gmail.com">E-mail</a></li></ul></div>
+      <div><h3>#Onde</h3><ul><li>Fortaleza, CE</li><li>de mudança para João Pessoa, PB</li></ul></div>
+      <div><h3>#Currículo</h3><ul><li><a href="Curriculo-Yuri-Vieira.pdf" target="_blank" rel="noopener">PDF</a></li><li><a href="https://www.dailymotion.com/video/x81nbul" target="_blank" rel="noopener">Meu curta</a></li></ul></div>
+      <div><h3>#E-mail</h3><p style="font-size: 16px; word-break: break-all;">yuriyvvieira@gmail.com</p><button class="pilula copiar" id="bCopiar" type="button">Copiar e-mail</button></div>
     </div>
+    <div class="rodape"><span>© 2026 Yuri Vieira</span><span>Feito em Fortaleza, rumo a João Pessoa.</span><a href="#topo">Voltar ao topo ↑</a></div>
   </footer>
 </main>
 
+<div class="vis" id="vis" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <button class="pilula redondo fecha" id="visFecha" type="button" aria-label="Fechar">✕</button>
+  <figure><img id="visImg" alt=""><p id="visTxt"></p></figure>
+</div>
+<div class="aviso" id="aviso">E-mail copiado!</div>
+
 <script>
-  document.querySelectorAll('.vidro').forEach(function (el) {
-    el.addEventListener('pointermove', function (e) {
-      var r = el.getBoundingClientRect();
-      el.style.setProperty('--x', (e.clientX - r.left) + 'px');
-      el.style.setProperty('--y', (e.clientY - r.top) + 'px');
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+  var raiz = document.documentElement;
+
+  /* ---------- conteúdo ---------- */
+  var PERFIS = {
+    comunicador: {
+      titulo: 'Oi! Sou o Yuri, <em>comunicador</em> nordestino.',
+      lado: 'Coordeno o marketing do Grupo Talks e gosto de contar histórias em qualquer formato: campanha, aula, peça ou filme.',
+      manifesto: 'Trabalho com comunicação desde 2018. Passei por agências de publicidade e de marketing de influência, fui social media, redator e diretor de arte, e hoje coordeno o marketing de uma das empresas de educação médica mais conceituadas do Brasil. No caminho, escrevi peças de teatro e dirigi um curta exibido em festival.',
+      numeros: [['8+', 'anos de comunicação, de agência a coordenação de marketing'], ['1', 'curta exibido no Festival de Cinema de Caruaru'], ['3', 'peças de teatro autorais encenadas']],
+      roteiro: [['INT. GRUPO TALKS — HOJE', 'Yuri coordena o marketing', 'e ensina a equipe a usar IA', 'nas mídias digitais.'],
+                ['EXT. ALTO DO MOURA — 2021', 'Câmera na mão, ele escuta', 'os artesãos do barro', 'no auge da pandemia.'],
+                ['INT. AGÊNCIA — 2018', 'Briefing na mesa.', 'Ideia no papel.', 'Campanha no ar.']],
+      projetos: ['teme', 'barro', 'soffia', 'influence', 'aurelia', 'reino', 'vila', 'sala'],
+      exp: ['trabalho', 'sala'], rotulos: ['#Experiência', '#Em sala de aula'],
+      habilidades: ['Coordenação de marketing', 'Redes sociais', 'Campanhas', 'Redação', 'Roteiro', 'Mentorias de IA']
+    },
+    designer: {
+      titulo: 'Oi! Sou o Yuri, <em>designer</em> e diretor de arte.',
+      lado: 'Crio peças, campanhas e mídia kits no Photoshop e no Illustrator, sempre pensando em quem vai ver.',
+      manifesto: 'Comecei como diretor de arte em 2018, numa agência de Caruaru. Depois cuidei do design e das redes de uma escola, dirigi a equipe criativa da Influence Marketing e criei mídia kits para influenciadores de todo o Brasil. Hoje coordeno as campanhas visuais do Grupo Talks, como a do Preparatório TEME 2027.',
+      numeros: [['2018', 'primeiro trabalho como diretor de arte'], ['3', 'agências e empresas onde assinei a direção de arte e o design'], ['TEME', 'campanha visual que coordeno hoje no Grupo Talks']],
+      roteiro: [['INT. ESTÚDIO — NOITE', 'Photoshop aberto,', 'Illustrator do lado.', 'Nasce mais uma campanha.'],
+                ['INT. INFLUENCE — 2023', 'Yuri dirige a equipe criativa', 'e cuida do conceito', 'de cada campanha.'],
+                ['INT. GRUPO TALKS — HOJE', 'O Preparatório TEME 2027', 'ganha cara, cor', 'e anúncio.']],
+      projetos: ['teme', 'influence', 'soffia', 'barro', 'vila', 'aurelia', 'reino'],
+      exp: ['trabalho', 'sala'], rotulos: ['#Experiência', '#Também em sala de aula'],
+      habilidades: ['Direção de arte', 'Design gráfico', 'Criativos para anúncios', 'Mídia kits', 'Social media', 'Coordenação de equipe criativa']
+    },
+    professor: {
+      titulo: 'Oi! Sou o Yuri, <em>professor</em> e educador criativo.',
+      lado: 'Dei aulas de Filosofia, Sociologia, Artes e teatro e hoje conduzo mentorias de redes sociais e de IA.',
+      manifesto: 'Comecei em sala de aula em 2018, escrevendo e montando peças de teatro com os alunos do Colégio Alpha. Depois dei aulas de Filosofia, Sociologia e Artes, inclusive no ensino virtual da pandemia, e conduzi cursos de escrita criativa e de cinema. Hoje levo isso para as mentorias de redes sociais e de IA que dou às equipes do Grupo Talks.',
+      numeros: [['2018', 'ano em que comecei a dar aulas de teatro'], ['3', 'peças escritas e montadas com os alunos'], ['6', 'frentes de ensino, de Filosofia a mentorias de IA']],
+      roteiro: [['INT. COLÉGIO ALPHA — 2020', 'Aulas virtuais de Filosofia,', 'Sociologia e Artes', 'em plena pandemia.'],
+                ['INT. TEATRO SESC — 2018', 'Reino dos Raios em cena.', 'Os alunos sobem', 'no palco.'],
+                ['INT. GRUPO TALKS — HOJE', 'Mentorias de redes sociais', 'e de IA para as equipes', 'do marketing.']],
+      projetos: ['sala', 'vila', 'reino', 'aurelia', 'barro', 'teme'],
+      exp: ['sala', 'trabalho'], rotulos: ['#Em sala de aula', '#Também em comunicação'],
+      habilidades: ['Docência', 'Escrita criativa', 'Teatro', 'Cinema', 'Mentorias', 'Projetos com alunos']
+    }
+  };
+
+  var PROJETOS = {
+    teme: { t: 'Preparatório TEME 2027', s: 'Campanha visual · Grupo Talks', a: '2026',
+      d: 'Banners, criativos e peças da campanha do preparatório para o Título de Especialista em Medicina de Emergência, que crio e coordeno no Grupo Talks.',
+      f: [['visual-talks.webp', 'Banner do Preparatório TEME 2027']] },
+    soffia: { t: 'Soffia', s: 'Marketing de aplicativo', a: '2023 a 2025',
+      d: 'Estratégias de marketing digital e peças para engajar a comunidade de um aplicativo de escalas e plantões médicos e apresentar suas funcionalidades.',
+      f: [['visual-soffia.webp', 'Peça de divulgação do aplicativo Soffia']] },
+    influence: { t: 'Mídia kits', s: 'Influence Marketing', a: '2023',
+      d: 'Mídia kits para influenciadores de todo o Brasil, com conceito, direção de arte e coordenação da equipe criativa.',
+      f: [['visual-influence.webp', 'Capa de mídia kit criada para a Influence Marketing']] },
+    barro: { t: 'O Tempo que o Barro Parou', s: 'Curta-metragem · roteiro e direção', a: '2021',
+      d: 'Gravado no início de 2021, no auge da pandemia, no Alto do Moura, em Caruaru, PE, um dos maiores centros de arte figurativa das Américas. Sem o turismo, os artesãos passavam por grandes dificuldades: o filme conta a história deles e mostra como a arte resistiu. Selecionado e exibido no Festival de Cinema de Caruaru em 2022.',
+      link: ['https://www.dailymotion.com/video/x81nbul', 'Assistir ao curta'],
+      f: [['cartaz-barro.png', 'Cartaz do curta'], ['barro-yuri.webp', 'Yuri filmando uma artesã'], ['barro-1.png', 'Peças de barro do Alto do Moura'], ['barro-2.png', 'Artesão modelando o barro']] },
+    aurelia: { t: 'Aurélia, a Guerreira do Sertão', s: 'Peça de teatro · roteiro', a: '2017',
+      d: 'Encenada em Caruaru, PE, e no aniversário de Zabelê, PB.',
+      f: [['cartaz-aurelia.webp', 'Cartaz da peça'], ['aurelia-yuri.png', 'Yuri com a atriz de Aurélia'], ['aurelia-1.webp', 'Cena da peça'], ['aurelia-2.webp', 'Cena da peça']] },
+    reino: { t: 'Reino dos Raios', s: 'Peça de teatro · roteiro', a: '2018',
+      d: 'Apresentada no Teatro Sesc de Caruaru, PE.',
+      f: [['cartaz-reino.webp', 'Cartaz da peça'], ['reino-yuri.jpg', 'Yuri no palco ao final da peça'], ['reino-1.jpg', 'Cena da peça'], ['reino-2.jpg', 'Cena da peça']] },
+    vila: { t: 'Vila das Bandeirinhas', s: 'Peça de teatro · roteiro e direção', a: '2021',
+      d: 'Criada nas aulas de teatro, foi o primeiro grande evento da escola depois do isolamento da pandemia.',
+      f: [['cartaz-vila.webp', 'Cartaz da peça'], ['vila-yuri.png', 'Yuri com o elenco'], ['vila-1.png', 'Cena da peça'], ['vila-2.webp', 'Elenco no palco']] },
+    sala: { t: 'Registros em sala de aula', s: 'Colégio Alpha · Caruaru, PE', a: '2019 a 2022',
+      d: 'Da feira de ciências às aulas na pandemia, passando pelas aulas de artes e pela palestra de introdução à história do cinema.',
+      f: [['aula-depois.jpg', 'Feira de ciências no Colégio Alpha (2019)'], ['aula-pandemia.jpg', 'Professor na pandemia (2021)'], ['curso-cinema.jpg', 'Professor de artes (2022)'], ['camera.jpg', 'Palestra de introdução à história do cinema (2022)']] }
+  };
+
+  var EXP = {
+    trabalho: [
+      ['Grupo Talks', 'Fortaleza, CE', 'Coordenador de marketing e comunicação', 'Entrei como analista de mídias sociais e hoje coordeno a área de uma empresa de educação médica. Conduzo mentorias sobre redes sociais e sobre o uso de IA nas mídias digitais.', '2025 até hoje'],
+      ['Soffia', 'Fortaleza, CE', 'Analista de marketing', 'Estratégias de marketing digital para engajar a comunidade de um aplicativo médico e apresentar suas funcionalidades.', '2023 a 2025'],
+      ['Influence Marketing', 'marketing de influência', 'Diretor de arte', 'Conceito e execução de campanhas e direção da equipe criativa.', '2023'],
+      ['Colégio Alpha', 'Caruaru, PE', 'Social media e designer', 'Redes sociais, pautas, métricas, textos para campanhas e notas para a imprensa.', '2019 a 2022'],
+      ['Los 3', 'Marketing e Comunicação Digital · PE', 'Redator e UX writer', 'Conteúdo para sites, aplicativos, e-mail, blogs e redes sociais.', '2020 a 2021'],
+      ['Mendonça', 'Comunicação e Marketing · Caruaru, PE', 'Diretor de arte', 'Criação visual e ideias de conteúdo e campanhas para clientes.', '2018 a 2019']
+    ],
+    sala: [
+      ['Grupo Talks', 'Fortaleza, CE', 'Mentorias de redes sociais', 'Gerenciamento de redes sociais para as equipes do marketing.', 'hoje'],
+      ['Grupo Talks', 'Fortaleza, CE', 'Mentorias de IA nas mídias digitais', 'Uso de inteligência artificial no dia a dia do marketing.', 'hoje'],
+      ['Colégio Alpha', 'Caruaru, PE', 'Palestra de introdução à história do cinema', 'Para jovens e adultos, na colônia de férias da escola.', '2022'],
+      ['Colégio Alpha', 'Caruaru, PE', 'Curso de escrita criativa para jovens', 'Para os alunos explorarem a criatividade em histórias, contos e crônicas e inscreverem seus textos em concursos.', '2022'],
+      ['Colégio Alpha', 'Caruaru, PE', 'Professor de Filosofia, Sociologia e Artes', 'Aulas virtuais durante a pandemia e presenciais em 2021 e 2022, com projetos criados junto aos alunos.', '2020 a 2022'],
+      ['Colégio Alpha', 'Caruaru, PE', 'Escritor e professor de teatro', 'Escrevi e montei peças com os alunos.', '2018 a 2022']
+    ]
+  };
+
+  var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
+  var SETA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>';
+
+  function montaProjetos(ids) {
+    $('#listaProjetos').innerHTML = ids.map(function (id) {
+      var p = PROJETOS[id];
+      var fotos = p.f.map(function (f) { return '<button type="button" data-foto="fotos/' + f[0] + '" data-txt="' + esc(f[1]) + '"><img src="fotos/' + f[0] + '" alt="' + esc(f[1]) + '" loading="lazy"></button>'; }).join('');
+      var link = p.link ? '<a class="pilula link" href="' + p.link[0] + '" target="_blank" rel="noopener">▶ ' + p.link[1] + '</a>' : '';
+      return '<article class="projeto"><button type="button" aria-expanded="false"><div><h3>' + p.t + '</h3><p class="sub"><span>' + p.s + '</span><span class="mono">' + p.a + '</span></p></div><span class="abre">' + SETA + '</span></button>' +
+        '<div class="painel"><div><div class="conteudo"><div><p>' + p.d + '</p>' + link + '</div><div class="fotos">' + fotos + '</div></div></div></div></article>';
+    }).join('');
+  }
+  function montaExp(el, lista) {
+    el.innerHTML = EXP[lista].map(function (e) {
+      return '<div class="exp"><div class="emp">' + e[0] + '<small>' + e[1] + '</small></div><div><h4>' + e[2] + '</h4><p>' + e[3] + '</p></div><span class="data">' + e[4] + '</span></div>';
+    }).join('');
+  }
+
+  /* ---------- cartões que mudam com o perfil ---------- */
+  var num = { i: 0, lista: [] }, rot = { i: 0, lista: [], timer: 0 };
+  function pontos(el, n, i) { el.innerHTML = Array.from({ length: n }, function (_, k) { return '<i' + (k === i ? ' class="on"' : '') + '></i>'; }).join(''); }
+  function mostraNumero() { var n = num.lista[num.i]; $('#numValor').textContent = n[0]; $('#numTexto').textContent = n[1]; pontos($('#numPontos'), num.lista.length, num.i); }
+  function digitaRoteiro() {
+    clearTimeout(rot.timer);
+    var linhas = rot.lista[rot.i], alvo = $('#rotTexto'), li = 0, ci = 0;
+    pontos($('#rotPontos'), rot.lista.length, rot.i);
+    (function passo() {
+      var html = linhas.slice(0, li).map(function (l, k) { return '<div' + (k === 0 ? ' class="cena"' : '') + '>' + esc(l) + '</div>'; }).join('');
+      if (li < linhas.length) {
+        html += '<div' + (li === 0 ? ' class="cena"' : '') + '>' + esc(linhas[li].slice(0, ci)) + '<span class="cursor"></span></div>';
+        ci++; if (ci > linhas[li].length) { li++; ci = 0; }
+        alvo.innerHTML = html; rot.timer = setTimeout(passo, ci === 0 ? 260 : 34);
+      } else {
+        alvo.innerHTML = html.replace(/<\/div>$/, '<span class="cursor"></span></div>');
+        rot.timer = setTimeout(function () { rot.i = (rot.i + 1) % rot.lista.length; digitaRoteiro(); }, 5200);
+      }
+    })();
+  }
+
+  function aplicaPerfil(nome, animar) {
+    var p = PERFIS[nome] || PERFIS.comunicador;
+    raiz.dataset.perfil = nome;
+    document.querySelectorAll('.perfis button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.p === nome ? 'true' : 'false'); });
+    var troca = function () {
+      $('#titulo').innerHTML = p.titulo; $('#lado').textContent = p.lado; $('#manifesto').textContent = p.manifesto;
+      montaProjetos(p.projetos);
+      $('#rotExp1').textContent = p.rotulos[0]; $('#rotExp2').textContent = p.rotulos[1];
+      montaExp($('#exp1'), p.exp[0]); montaExp($('#exp2'), p.exp[1]);
+      $('#habilidades').innerHTML = p.habilidades.map(function (h) { return '<li>' + h + '</li>'; }).join('');
+      num.lista = p.numeros; num.i = 0; mostraNumero();
+      rot.lista = p.roteiro; rot.i = 0; digitaRoteiro();
+      document.body.classList.remove('saindo');
+    };
+    if (animar) { document.body.classList.add('saindo'); setTimeout(troca, 230); } else troca();
+  }
+
+  document.querySelectorAll('.perfis button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (b.dataset.p === raiz.dataset.perfil) return;
+      localStorage.setItem('yv-perfil', b.dataset.p);
+      var u = new URL(location.href); u.searchParams.set('perfil', b.dataset.p); history.replaceState(null, '', u);
+      aplicaPerfil(b.dataset.p, true);
     });
   });
-  var abas = [].slice.call(document.querySelectorAll('.barra a[href^="#"]'));
-  function marcar() {
-    var atual = abas[0];
-    abas.forEach(function (a) {
-      if (document.querySelector(a.hash).getBoundingClientRect().top < innerHeight * 0.4) atual = a;
+  $('#bTema').addEventListener('click', function () {
+    var t = raiz.dataset.tema === 'escuro' ? 'claro' : 'escuro'; raiz.dataset.tema = t; localStorage.setItem('yv-tema', t);
+  });
+
+  /* ---------- projetos e fotos ---------- */
+  $('#listaProjetos').addEventListener('click', function (e) {
+    var foto = e.target.closest('[data-foto]');
+    if (foto) { $('#visImg').src = foto.dataset.foto; $('#visImg').alt = foto.dataset.txt; $('#visTxt').textContent = foto.dataset.txt; $('#vis').classList.add('on'); return; }
+    var bt = e.target.closest('.projeto > button'); if (!bt) return;
+    var art = bt.parentNode, abrir = !art.classList.contains('aberto');
+    art.classList.toggle('aberto', abrir); bt.setAttribute('aria-expanded', abrir);
+  });
+  var fechaVis = function () { $('#vis').classList.remove('on'); };
+  $('#visFecha').addEventListener('click', fechaVis);
+  $('#vis').addEventListener('click', function (e) { if (e.target === $('#vis')) fechaVis(); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') fechaVis(); });
+
+  $('#bCopiar').addEventListener('click', function () {
+    var ok = function () { var a = $('#aviso'); a.classList.add('on'); setTimeout(function () { a.classList.remove('on'); }, 1800); };
+    if (navigator.clipboard) navigator.clipboard.writeText('yuriyvvieira@gmail.com').then(ok, ok); else ok();
+  });
+
+  /* ---------- relógio ---------- */
+  function relogio() { $('#hora').textContent = new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' }).format(new Date()); }
+  relogio(); setInterval(relogio, 10000);
+
+  /* ---------- cartões arrastáveis (mouse e caneta; no toque, só clique) ---------- */
+  var cliques = {
+    cFoto: function (el) { el.classList.toggle('curtido'); },
+    cPassagem: function (el) { el.classList.toggle('voando'); },
+    cNumeros: function () { num.i = (num.i + 1) % num.lista.length; mostraNumero(); },
+    cRoteiro: function () { rot.i = (rot.i + 1) % rot.lista.length; digitaRoteiro(); }
+  };
+  var topoZ = 5;
+  document.querySelectorAll('#mosaico .card').forEach(function (el) {
+    var x = 0, y = 0, sx, sy, ox, oy, moveu = false, ativo = false;
+    el.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'touch' || e.button !== 0) return;
+      ativo = true; moveu = false; sx = e.clientX; sy = e.clientY; ox = x; oy = y;
+      el.setPointerCapture(e.pointerId);
     });
-    abas.forEach(function (a) { a.classList.toggle('ativo', a === atual); });
-  }
-  addEventListener('scroll', marcar, { passive: true });
-  marcar();
-  if ('IntersectionObserver' in window) {
-    document.documentElement.classList.add('js');
-    var olho = new IntersectionObserver(function (itens) {
-      itens.forEach(function (i) {
-        if (i.isIntersecting) { i.target.classList.add('visivel'); olho.unobserve(i.target); }
-      });
-    }, { threshold: 0.08 });
-    document.querySelectorAll('.surge').forEach(function (el) { olho.observe(el); });
-  }
+    el.addEventListener('pointermove', function (e) {
+      if (!ativo) return;
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      if (!moveu && Math.hypot(dx, dy) < 5) return;
+      if (!moveu) { moveu = true; el.classList.add('arrastando'); el.style.zIndex = ++topoZ; }
+      x = ox + dx; y = oy + dy;
+      el.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + Math.max(-6, Math.min(6, dx / 40)) + 'deg)';
+    });
+    var solta = function () {
+      if (!ativo) return; ativo = false; el.classList.remove('arrastando');
+      if (moveu) el.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+    };
+    el.addEventListener('pointerup', solta); el.addEventListener('pointercancel', solta);
+    el.addEventListener('click', function () { if (moveu) { moveu = false; return; } if (cliques[el.id]) cliques[el.id](el); });
+  });
+
+  aplicaPerfil(raiz.dataset.perfil, false);
+})();
 </script>
 </body>
 </html>
